@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171e20"><title>Thùng Xe 5 Giờ</title><link rel="stylesheet" href="style.css"><script src="game.js" defer></script></head>
+<body><main class="app">
+<header><div class="brand"><span class="logo" aria-hidden="true">⟡</span><span>CỬA TIỆM CUỐI HẺM</span></div><span class="edition">TRÒ CHƠI GIAO HÀNG</span></header>
+<section class="intro"><div class="sub">17:00 <span></span> CHUYẾN CUỐI NGÀY</div><h1>Thùng Xe <em>5 Giờ</em></h1><p>Giao món nóng, đồ lạnh và đơn cần lấy trước. Cái khó: tất cả phải lên cùng một xe.</p></section>
+<nav aria-label="Chọn ca giao hàng" id="levels"></nav>
+<div class="game"><section class="work" aria-label="Bàn xếp hàng">
+<div class="boardhead"><div><div class="over">PHIẾU XẾP THÙNG</div><h2 id="shiftTitle"></h2></div><span class="count" id="count"></span></div>
+<div class="now" id="now" aria-live="polite"></div><div class="thung"><div class="edge"><span>↑</span> MIỆNG THÙNG · HÀNG TRÊN CÙNG <span>↑</span></div><div id="board" class="board" aria-label="Thùng 4 hàng, 4 cột"></div></div>
+<div class="controls"><button id="rotate">↻ Xoay</button><button id="undo">↶ Hoàn tác</button><button id="clear">Xếp lại</button></div>
+<div id="status" role="status" aria-live="polite">Chọn một món rồi chạm ô trống để đặt.</div>
+</section>
+<aside><section class="tray"><div class="over">PHIẾU GIAO</div><h2>Hàng chờ lên xe</h2><div id="items"></div></section>
+<section class="ticket"><div class="over">TRƯỚC KHI NỔ MÁY</div><h2>Ba điều phải đúng</h2><ul id="rules"></ul><div class="finish"><button id="hint" class="gentle">Gợi ý</button><button id="check" class="go">Chốt chuyến <span aria-hidden="true">›</span></button></div><button id="share" class="share" hidden>Sao chép kết quả</button></section></aside></div>
+<details><summary>Cách xếp &amp; phím tắt</summary><p>Chạm món để chọn, rồi chạm ô trống làm góc trên bên trái của món. Chạm món đã xếp trên thùng để nhấc ra. Dùng R để xoay, Ctrl/⌘ + Z để hoàn tác. Các ô kẻ chéo là chân khóa, không đặt hàng lên được.</p><p>Ca hôm nay xoay vòng theo ngày Việt Nam. Game không gửi dữ liệu; tiến độ ca đã hoàn thành chỉ lưu trên trình duyệt nếu được phép.</p></details>
+<footer>THỬ THÁCH XẾP ĐỒ · CHƠI KHÔNG GIỚI HẠN THỜI GIAN</footer></main></body></html>
