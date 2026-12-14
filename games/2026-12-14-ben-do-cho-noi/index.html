@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#123b35"><title>Bến Đò Chợ Nổi</title><link rel="stylesheet" href="style.css"><script defer src="game.js"></script></head>
+<body><main>
+<header><div class="eyebrow">DOTGAME 02 <span>•</span> CÂU ĐỐ MIỀN TÂY</div><h1>Bến Đò<br><em>Chợ Nổi</em></h1><p>Nước đổi từng nhịp. Chở hàng đi, đón rổ về, đừng lỡ hẹn.</p></header>
+<section class="how"><b>Cách chơi</b> · Chọn hàng ở bến có đò rồi bấm <b>Qua sông</b>. Số ô đổi theo nhịp nước; mỗi món chỉ giao được trong nhịp ghi trên thẻ. Có món phải đợi một món khác giao xong mới xuất hiện. Qua sông hay chờ đều tốn một nhịp.</section>
+<div class="stage"><label for="level">Ca trực <select id="level"></select></label><strong id="progress"></strong></div>
+<p class="muted" id="level-note"></p>
+<section class="river" id="river" aria-label="Sông và vị trí đò"><svg viewBox="0 0 680 112" preserveAspectRatio="none" aria-hidden="true"><path d="M0 89 Q110 47 220 76T440 76T680 70V112H0Z" fill="#347c73"/><path d="M0 96 Q100 68 170 90T376 91T680 88V112H0Z" fill="#285e59"/><path d="M0 38L96 38L129 85H0ZM680 42H590L556 85H680Z" fill="#e1b678"/><path d="M0 36H96M590 40H680" stroke="#342a21" stroke-width="7"/></svg><svg class="boat" viewBox="0 0 92 48" aria-hidden="true"><path fill="#efab52" d="M7 27h76L70 43H22Z"/><path fill="#fff0b8" d="M22 25Q30 3 46 3q15 0 24 22Z"/><path fill="none" stroke="#724935" stroke-width="3" d="M23 27h55M28 43h40M34 25v-8m24 8v-8"/></svg><span id="bank"></span></section>
+<div class="tide"><b id="water"></b><ol id="tides" aria-label="Sức chở từng nhịp, từ trái qua phải"></ol></div>
+<div class="banks"><section><h2>Bến Chợ</h2><div id="bank0" class="cargo-list"></div></section><section><h2>Bến Cồn</h2><div id="bank1" class="cargo-list"></div></section></div>
+<section class="panel" aria-label="Điều khiển">
+<b id="load"></b><div class="actions"><button id="cross" class="primary">Qua sông</button><button id="wait">Chờ 1 nhịp</button></div>
+<div class="extras"><button id="undo">Hoàn tác</button><button id="reset">Chơi lại</button><button id="hint">Gợi ý</button></div>
+<p id="notice" role="status"></p><div class="extras"><button id="next" hidden>Qua ca tiếp</button><button id="share" hidden>Chép kết quả + link</button></div><textarea id="copy" hidden readonly aria-label="Nội dung để sao chép"></textarea>
+</section>
+<footer>Bốn ca miễn phí · Không cần tài khoản · Không giới hạn thời gian suy nghĩ</footer>
+</main></body></html>
