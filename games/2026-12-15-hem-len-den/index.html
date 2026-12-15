@@ -1,0 +1,14 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1b1b36"><title>Hẻm Lên Đèn</title><link rel="stylesheet" href="style.css"><script src="game.js" defer></script></head><body><main>
+<header><small>DOTGAME 03 · CÂU ĐỐ PHỐ NHỎ</small><h1>Hẻm lên <em>đèn</em></h1><p>Sáng lối về, để hàng xóm ngủ.</p><div class="moon" aria-hidden="true"></div></header>
+<p class="how"><b>Cách chơi:</b> Chọn đèn A, B… trên bàn, rồi chọn hướng. Mỗi đèn tốn 1 pin, rọi tối đa 3 ô và dừng trước tường. Ô số cần đủ luồng sáng; ô trăng phải tối.</p>
+<div class="stage"><label for="level">Màn <select id="level"></select></label><p id="stats"></p></div>
+<p id="brief"></p>
+<div class="board" id="board" aria-label="Bản đồ hẻm"></div>
+<p class="key"><span>◆ Số: lối đi</span><span>☾ Cửa sổ</span><span>▰ Tường</span></p>
+<section class="controls" aria-label="Điều khiển"><strong id="selected"></strong>
+<div class="moves" aria-label="Hướng đèn">
+<button aria-label="Rọi lên" data-dir="0">↑</button><button aria-label="Rọi phải" data-dir="1">→</button><button aria-label="Rọi xuống" data-dir="2">↓</button><button aria-label="Rọi trái" data-dir="3">←</button><button data-dir="-1">Tắt</button>
+</div><p id="notice" role="status"></p><div class="actions"><button class="primary" id="check">Kiểm tra</button><button id="undo">Hoàn tác</button><button id="hint">Gợi ý</button><button id="reset">Chơi lại</button></div>
+<div class="actions"><button id="next" hidden>Màn kế</button><button id="share" hidden>Chép link thử thách</button></div><textarea id="copy" aria-label="Kết quả để sao chép" hidden readonly></textarea></section>
+<footer>4 màn miễn phí · Không đếm giờ · Không cần tài khoản</footer>
+</main></body></html>
