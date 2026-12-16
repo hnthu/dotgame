@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#261818"><title>In Tem Tết</title><link rel="stylesheet" href="style.css"><script defer src="game.js"></script></head>
+<body><main><header><a href="../../">← Dotgame</a><span>TIỆM IN / 01</span></header>
+<section class="intro"><div class="eyebrow">XƯỞNG IN ĐẦU XUÂN</div><h1>In Tem Tết<span>.</span></h1><p>Chồng khuôn để in đúng mẫu. Một lớp ra <b>đỏ</b>, hai lớp lên <b>vàng</b>, ba lớp trở lên là <b>lem</b>.</p></section>
+<nav id="levels" aria-label="Chọn bàn"></nav>
+<section class="workspace" aria-label="Bàn in"><div class="boards"><div><h2>Mẫu đặt</h2><div id="target" class="grid"></div></div><div><h2>Bản in của bạn</h2><div id="print" class="grid"></div></div></div>
+<div class="legend"><span><i data-ink="1"></i> 1 lớp</span><span><i data-ink="2"></i> 2 lớp</span><span><i data-ink="3"></i> Lem</span></div>
+<p id="status" role="status"></p></section>
+<section class="tray"><div class="trayhead"><h2>Chọn khuôn</h2><span id="budget"></span></div><div id="cards"></div><div class="actions"><button id="undo">Hoàn tác</button><button id="reset">In lại</button><button id="hint">Gợi ý</button><button id="next" hidden>Bàn tiếp →</button></div></section>
+<footer>Ô viền trắng trên bản in là ô chưa khớp mẫu.</footer></main></body></html>
