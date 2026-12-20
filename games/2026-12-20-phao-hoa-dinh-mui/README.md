@@ -80,7 +80,7 @@ Cách thử: bản này đã có nút **Lưu thiệp Tết** miễn phí. Gửi 
 - bắn, chuỗi điểm, về sạp, xịt vì hết ngòi, xịt vì hết sạp, thua, thắng và thưởng;
 - người chơi máy tham lam luôn thắng bức 1 và thấy các bức sau khó dần.
 
-Giao diện đã chạy trong DOM giả lập bằng Node (bấm ngẫu nhiên qua nhiều bức, không lỗi). Chưa thử trên Safari iOS.
+Giao diện đã chạy trong DOM giả lập bằng Node (bấm ngẫu nhiên qua nhiều bức, không lỗi) và được chơi thử trên trình duyệt Chromium, khung 500×860, qua GitHub Pages. Lần chơi thử đó tìm ra và đã sửa ba chỗ: bảng thắng che mất bức tranh vừa mở, ống kế tiếp đè lên ống trên cùng, và một màu chiếm gần hết bức. Trang chủ Dotgame tự hiện game mới ở đầu danh sách. Chưa thử trên Safari iOS.
 
 ## Tệp
 
