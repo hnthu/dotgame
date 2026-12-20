@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#140b24">
+<meta name="description" content="Chạm ống pháo cho chạy quanh dây đèn, bắn vỡ lớp giấy cùng màu để mở bức tranh Tết Đinh Mùi. Đừng để sạp chờ đầy.">
+<meta name="dotgame:tag" content="Bắn pháo xếp màu">
+<title>Pháo Hoa Đinh Mùi</title>
+<link rel="stylesheet" href="style.css">
+<script src="game.js" defer></script>
+<script src="art.js" defer></script>
+<script src="ui.js" defer></script>
+</head>
+<body>
+<header class="hud">
+  <a href="../../" class="back">← Dotgame</a>
+  <div class="stat"><small>Lì xì</small><b id="hearts" class="hearts" role="img"></b></div>
+  <div class="stat"><small>Điểm</small><b id="score">0</b></div>
+  <div class="stat"><small>Kỷ lục</small><b id="best">0</b></div>
+  <button id="mute" type="button" aria-pressed="false">Tắt tiếng</button>
+</header>
+<p id="level" class="level"></p>
+<main class="wrap">
+  <canvas id="stage" aria-label="Bức tranh Tết, dây đèn, sạp chờ và ba chồng ống pháo"></canvas>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <section id="title" class="overlay">
+    <div class="card">
+      <small class="eyebrow">ĐÊM GIAO THỪA · XUÂN ĐINH MÙI</small>
+      <h1>Pháo Hoa<br>Đinh Mùi</h1>
+      <ul>
+        <li>Chạm ống pháo dưới cùng. Ống chạy một vòng dây đèn và bắn vỡ giấy <b>cùng màu</b> có viền sáng.</li>
+        <li>Mỗi ống chạy tối đa <b>2 vòng</b>. Còn viên sau vòng đầu thì về <b>sạp chờ</b>, chạm sạp để bắn tiếp.</li>
+        <li>Hết ngòi hoặc hết sạp mà còn viên là <b>xịt</b>, mất một bao lì xì. Mất cả 3 là hết lượt.</li>
+        <li>Số xanh trên ống nghĩa là đủ ô lộ ra để bắn hết. Bóc hết giấy để mở bức tranh Tết.</li>
+      </ul>
+      <button id="start" type="button" class="primary">Bắn pháo!</button>
+      <p class="keys">Máy tính: phím 1–3 bắn từ chồng, Q W E R T bắn từ sạp.</p>
+    </div>
+  </section>
+
+  <section id="clear" class="overlay" hidden>
+    <div class="card win">
+      <small class="eyebrow">CHÚC MỪNG NĂM MỚI!</small>
+      <h2 id="clear-title"></h2>
+      <p id="clear-bonus"></p>
+      <p id="clear-heart" class="record"></p>
+      <button id="next" type="button" class="primary">Bức tiếp →</button>
+      <button id="card" type="button">Lưu thiệp Tết</button>
+    </div>
+  </section>
+
+  <section id="over" class="overlay" hidden>
+    <div class="card lose">
+      <small class="eyebrow">HẾT BAO LÌ XÌ</small>
+      <p id="over-why"></p>
+      <p class="big" id="over-score">0</p>
+      <p id="over-level"></p>
+      <p id="over-best"></p>
+      <button id="again" type="button" class="primary">Chơi lại</button>
+    </div>
+  </section>
+</main>
+</body>
+</html>
