@@ -88,7 +88,7 @@
     const ns = state.stalls.length;
     const sb = Math.min(58, (W - 2 * pad - 4 * 8) / 5);
     const tb = Math.min(70, (W - 2 * pad) / 3 * 0.62, H * 0.1);
-    const bottom = 18 + sb + 30 + tb * 1.75 + 10;
+    const bottom = 18 + sb + 30 + tb * 1.75 + 26;
     const availW = W - 2 * pad - 2 * ring;
     const availH = H - bottom - 2 * ring - pad;
     const cs = Math.max(12, Math.floor(Math.min(availW, availH) / n));
@@ -121,10 +121,11 @@
     return { x: gx + (i % n + 0.5) * cs, y: gy + (Math.floor(i / n) + 0.5) * cs };
   }
   function stallXY(i) { return { x: geo.stallX + i * (geo.sb + 8) + geo.sb / 2, y: geo.stallY + geo.sb / 2 }; }
+  // Ống trên cùng to, ống kế tiếp nhỏ hơn nằm ngay dưới để người chơi tính trước một bước.
   function stackXY(i, depthIndex) {
     const cx = W / 2 + (i - 1) * geo.colW;
-    const y = geo.stackY + geo.tb * 0.5 + depthIndex * geo.tb * 0.42;
-    return { x: cx, y, size: geo.tb * (depthIndex === 0 ? 1 : 0.62 - depthIndex * 0.05) };
+    if (depthIndex === 0) return { x: cx, y: geo.stackY + geo.tb * 0.55, size: geo.tb };
+    return { x: cx, y: geo.stackY + geo.tb * 1.42, size: geo.tb * 0.5 };
   }
 
   // ---------- Tranh nền ----------
@@ -290,7 +291,7 @@
     }
     if (state.level === 0 && mode === "play" && state.score < 60) {
       ctx.fillStyle = "rgba(255,248,230,0.85)"; ctx.font = "600 13px system-ui,sans-serif"; ctx.textAlign = "center";
-      ctx.fillText("Chạm ống pháo có số xanh. Ống chỉ bắn ô cùng màu có viền sáng.", W / 2, geo.stallY - 22);
+      ctx.fillText("Chạm ống pháo có số xanh. Ống chỉ bắn ô cùng màu có viền sáng.", W / 2, H - 10);
     }
     drawParticles();
     ctx.restore();
@@ -320,7 +321,7 @@
   function drawStacks(flying) {
     for (let i = 0; i < L.STACKS; i++) {
       const st = state.stacks[i];
-      for (let d = Math.min(2, st.length - 1); d >= 0; d--) {
+      for (let d = Math.min(1, st.length - 1); d >= 0; d--) {
         const tube = st[d];
         if (flying.has(tube.id)) continue;
         const p = stackXY(i, d);
@@ -331,10 +332,10 @@
           ctx.save(); ctx.globalAlpha = 0.6; drawTube(p.x, p.y, p.size, tube, {}); ctx.restore();
         }
       }
-      if (st.length > 3) {
-        const p = stackXY(i, 2);
-        ctx.fillStyle = "#c9bfd9"; ctx.font = "600 11px system-ui,sans-serif"; ctx.textAlign = "center";
-        ctx.fillText("+" + (st.length - 3), p.x + geo.tb * 0.42, p.y);
+      if (st.length > 2) {
+        const p = stackXY(i, 1);
+        ctx.fillStyle = "#c9bfd9"; ctx.font = "600 11px system-ui,sans-serif"; ctx.textAlign = "left";
+        ctx.fillText("+" + (st.length - 2) + " ống", p.x + geo.tb * 0.25, p.y + 4);
       }
     }
   }
@@ -476,7 +477,7 @@
         if (occ === ns - 1 && !warned) { warned = true; toast("Sắp đầy sạp chờ!", true); sfx.warn(); }
         if (occ < ns - 1) warned = false;
       } else if (e.type === "dud") {
-        const from = slotXY(4 * state.n), st = stackXY(e.stack, Math.min(2, state.stacks[e.stack].length - 1));
+        const from = slotXY(4 * state.n), st = stackXY(e.stack, Math.min(1, state.stacks[e.stack].length - 1));
         for (let k = 0; k < 4; k++) smoke(from.x + k * 4, from.y);
         flyers.push({ tube: e.tube, from, to: { x: st.x, y: st.y }, size: geo.tb * 0.55, t: 0, dur: 420 });
         shake = Math.max(shake, 5);

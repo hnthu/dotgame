@@ -5,7 +5,8 @@ body{background:radial-gradient(ellipse at 50% 0%,#3a1747 0%,#140b24 60%,#0a0716
 .back{color:#f2c14e;text-decoration:none;font-weight:700;font-size:14px;margin-right:auto}
 .stat{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}
 .stat small{font-size:10px;letter-spacing:.08em;color:#c9bfd9;text-transform:uppercase}
-.stat b{font-size:18px;font-variant-numeric:tabular-nums}
+.stat b{font-size:18px;font-variant-numeric:tabular-nums;min-width:3.6em;text-align:right}
+.stat b.hearts{min-width:0}
 #mute{background:rgba(255,255,255,.08);color:#fff8e6;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 10px;font:600 12px system-ui,sans-serif;cursor:pointer}
 .level{margin:0;font-size:13px;color:#f2c14e;font-weight:700;letter-spacing:.02em;min-height:18px}
 .wrap{position:relative;flex:1;width:min(100%,560px);min-height:0}
@@ -15,6 +16,10 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
 #toast.danger{border-color:#ff6b5b;color:#ffd1ca}
 .overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(10,6,22,.45)}
 .overlay[hidden]{display:none}
+#clear{background:none;align-items:flex-end;padding-bottom:12px;pointer-events:none}
+#clear .card{pointer-events:auto;padding:14px 16px}
+#clear h2{margin:.1em 0;font-size:1.6rem}
+#clear p{margin:.3em 0}
 .card{background:linear-gradient(160deg,rgba(60,22,60,.94),rgba(24,12,40,.96));border:1px solid rgba(242,193,78,.55);border-radius:22px;padding:22px 20px;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 40px rgba(242,193,78,.15);animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
 @keyframes pop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
 .eyebrow{display:block;color:#f2c14e;font-weight:800;letter-spacing:.12em;font-size:11px}

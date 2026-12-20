@@ -52,8 +52,15 @@
         grid[i] = k % c;
         queue.push(i);
       }
+      const size = new Array(c).fill(0);
+      grid.forEach(v => { if (v >= 0) size[v]++; });
       while (queue.length) {
-        const qi = Math.floor(rand() * queue.length);
+        // Ưu tiên mở rộng màu đang ít ô để các màu cân đối hơn.
+        let qi = Math.floor(rand() * queue.length);
+        for (let tries = 0; tries < 2; tries++) {
+          const alt = Math.floor(rand() * queue.length);
+          if (size[grid[queue[alt]]] < size[grid[queue[qi]]]) qi = alt;
+        }
         const i = queue[qi];
         queue[qi] = queue[queue.length - 1];
         queue.pop();
@@ -63,7 +70,7 @@
         if (r < n - 1) nb.push(i + n);
         if (col > 0) nb.push(i - 1);
         if (col < n - 1) nb.push(i + 1);
-        for (const j of nb) if (grid[j] === -1) { grid[j] = grid[i]; queue.push(j); }
+        for (const j of nb) if (grid[j] === -1) { grid[j] = grid[i]; size[grid[i]]++; queue.push(j); }
       }
       const counts = new Array(c).fill(0);
       grid.forEach(v => counts[v]++);
