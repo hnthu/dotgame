@@ -607,7 +607,7 @@
     ctx.fillStyle = "#ffd23f";
     fitFont("CỬA THÙNG", bed.w * 0.6, Math.max(8, Math.round(cell * 0.18)), 800);
     ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("CỬA THÙNG", bed.x + bed.w / 2, dy + cell * 0.11);
-    const open = truck.doors, leaf = bed.w / 2;
+    const open = truck.doors, leaf = Math.min(bed.w / 2, cell * 0.75);
     ctx.strokeStyle = "#8a6a44"; ctx.lineWidth = Math.max(3, cell * 0.1); ctx.lineCap = "round";
     for (const side of [-1, 1]) {
       const hx = side < 0 ? x0 + 2 : x1 - 2, hy = dy + cell * 0.22;

@@ -16,7 +16,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
 .tools{width:min(100%,640px);display:flex;gap:6px;padding:4px 8px calc(8px + env(safe-area-inset-bottom))}
 .tools button{flex:1;margin:0;padding:10px 4px;font-size:14px;min-height:44px;min-width:0;border-radius:12px}
 .tools button:disabled{opacity:.4;cursor:default}
-#toast{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.9);background:rgba(20,24,44,.92);border:1px solid #ffc94a;color:#fff6e4;padding:10px 16px;border-radius:14px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center;max-width:88%}
+#toast{position:absolute;left:50%;top:14%;transform:translate(-50%,-50%) scale(.9);background:rgba(20,24,44,.92);border:1px solid #ffc94a;color:#fff6e4;padding:10px 16px;border-radius:14px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center;max-width:88%}
 #toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 #toast.danger{border-color:#ff6b5b;color:#ffd6cf}
 .overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(10,10,24,.55);z-index:2}

@@ -738,7 +738,7 @@
     if (label !== crossLabel) { btn.textContent = label; crossLabel = label; }
     btn.disabled = dis;
     btn.className = "cross" + (wait ? " wait" : "");
-    if (txt._h !== html) { txt.innerHTML = html; txt._h = html; }
+    if (txt._h !== html) { txt.innerHTML = "<span>" + html + "</span>"; txt._h = html; }
   }
   function secs(t) { return !isFinite(t) ? "một lúc" : t < 0.5 ? "chút xíu" : Math.ceil(t) + " giây"; }
 
