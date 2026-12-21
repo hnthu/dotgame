@@ -1,10 +1,62 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#261818"><meta name="description" content="Chồng khuôn để in đúng mẫu. Một lớp ra đỏ, hai lớp lên vàng, ba lớp trở lên là lem."><meta name="dotgame:tag" content="In chồng lớp"><title>In Tem Tết</title><link rel="stylesheet" href="style.css"><script defer src="game.js"></script></head>
-<body><main><header><a href="../../">← Dotgame</a><span>TIỆM IN / 01</span></header>
-<section class="intro"><div class="eyebrow">XƯỞNG IN ĐẦU XUÂN</div><h1>In Tem Tết<span>.</span></h1><p>Chồng khuôn để in đúng mẫu. Một lớp ra <b>đỏ</b>, hai lớp lên <b>vàng</b>, ba lớp trở lên là <b>lem</b>.</p></section>
-<nav id="levels" aria-label="Chọn bàn"></nav>
-<section class="workspace" aria-label="Bàn in"><div class="boards"><div><h2>Mẫu đặt</h2><div id="target" class="grid"></div></div><div><h2>Bản in của bạn</h2><div id="print" class="grid"></div></div></div>
-<div class="legend"><span><i data-ink="1"></i> 1 lớp</span><span><i data-ink="2"></i> 2 lớp</span><span><i data-ink="3"></i> Lem</span></div>
-<p id="status" role="status"></p></section>
-<section class="tray"><div class="trayhead"><h2>Chọn khuôn</h2><span id="budget"></span></div><div id="cards"></div><div class="actions"><button id="undo">Hoàn tác</button><button id="reset">In lại</button><button id="hint">Gợi ý</button><button id="next" hidden>Bàn tiếp →</button></div></section>
-<footer>Ô viền trắng trên bản in là ô chưa khớp mẫu.</footer></main></body></html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3a0d10">
+<meta name="description" content="Chồng khuôn để in đúng mẫu. Một lớp ra đỏ, hai lớp lên vàng, ba lớp trở lên là lem.">
+<meta name="dotgame:tag" content="In chồng lớp">
+<title>In Tem Tết</title>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="game.js?v=2" defer></script>
+<script src="ui.js?v=2" defer></script>
+</head>
+<body>
+<header class="hud">
+  <a href="../../" class="back">← Dotgame</a>
+  <div class="stat"><small>Tờ</small><b id="sheets">0</b></div>
+  <div class="stat"><small id="score-label">Điểm</small><b id="score">0</b></div>
+  <div class="stat"><small>Kỷ lục</small><b id="best">0</b></div>
+  <button id="mute" type="button" aria-pressed="false">Tắt âm</button>
+</header>
+<p id="level" class="level"></p>
+<main class="wrap">
+  <canvas id="stage" aria-label="Tờ giấy in tem, mẫu cần in và khay khuôn"></canvas>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <section id="title" class="overlay">
+    <div class="card">
+      <small class="eyebrow">XƯỞNG IN ĐẦU XUÂN</small>
+      <h1>In Tem<br>Tết</h1>
+      <ul>
+        <li>Chạm một khuôn trong khay, rồi chạm lên tờ giấy để đóng. Giữ ngón tay và kéo để xem trước chỗ đóng.</li>
+        <li>Mỗi chấm trên ô là một lớp mực còn thiếu. Một lớp ra <b class="red">đỏ</b>, hai lớp lên <b>vàng</b>.</li>
+        <li>Đè quá mẫu (ô trắng dính mực, hoặc ba lớp là <b class="bad">lem</b>) thì khuôn bị nhấc ra, ca in bị trừ 3 giây.</li>
+        <li>In không gỡ, không gợi ý là <b>tờ sạch</b>: tờ sạch liên tiếp nhân điểm tới ×5.</li>
+      </ul>
+      <button id="start" type="button" class="primary">Vào ca in</button>
+      <button id="start-free" type="button">In thong thả</button>
+      <p class="note">Ca in có đồng hồ, chạy từ lần đóng khuôn đầu tiên, in xong tờ được cộng giờ. In thong thả không tính giờ.</p>
+      <p class="keys">Máy tính: phím 1–7 chọn khuôn, mũi tên dời khuôn, Enter đóng, Z gỡ, H gợi ý.</p>
+    </div>
+  </section>
+
+  <section id="over" class="overlay" hidden>
+    <div class="card lose">
+      <small class="eyebrow" id="over-title">HẾT CA IN</small>
+      <p class="big" id="over-score">0</p>
+      <p id="over-stats"></p>
+      <p id="over-best"></p>
+      <button id="again" type="button" class="primary">In ca mới</button>
+      <button id="menu" type="button">Đổi cách chơi</button>
+    </div>
+  </section>
+</main>
+<nav class="actions" aria-label="Thao tác">
+  <button id="undo" type="button">Gỡ khuôn</button>
+  <button id="clear" type="button">In lại tờ</button>
+  <button id="hint" type="button">Gợi ý</button>
+  <button id="quit" type="button" hidden>Nghỉ tay</button>
+</nav>
+</body>
+</html>
