@@ -1,14 +1,55 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1b1b36"><meta name="description" content="Xoay đèn để rọi sáng lối về với số pin có hạn, nhưng không rọi vào cửa sổ nhà đang ngủ."><meta name="dotgame:tag" content="Chiếu đèn"><title>Hẻm Lên Đèn</title><link rel="stylesheet" href="style.css"><script src="game.js" defer></script></head><body><main>
-<header><small>DOTGAME 03 · CÂU ĐỐ PHỐ NHỎ</small><h1>Hẻm lên <em>đèn</em></h1><p>Sáng lối về, để hàng xóm ngủ.</p><div class="moon" aria-hidden="true"></div></header>
-<p class="how"><b>Cách chơi:</b> Chọn đèn A, B… trên bàn, rồi chọn hướng. Mỗi đèn tốn 1 pin, rọi tối đa 3 ô và dừng trước tường. Ô số cần đủ luồng sáng; ô trăng phải tối.</p>
-<div class="stage"><label for="level">Màn <select id="level"></select></label><p id="stats"></p></div>
-<p id="brief"></p>
-<div class="board" id="board" aria-label="Bản đồ hẻm"></div>
-<p class="key"><span>◆ Số: lối đi</span><span>☾ Cửa sổ</span><span>▰ Tường</span></p>
-<section class="controls" aria-label="Điều khiển"><strong id="selected"></strong>
-<div class="moves" aria-label="Hướng đèn">
-<button aria-label="Rọi lên" data-dir="0">↑</button><button aria-label="Rọi phải" data-dir="1">→</button><button aria-label="Rọi xuống" data-dir="2">↓</button><button aria-label="Rọi trái" data-dir="3">←</button><button data-dir="-1">Tắt</button>
-</div><p id="notice" role="status"></p><div class="actions"><button class="primary" id="check">Kiểm tra</button><button id="undo">Hoàn tác</button><button id="hint">Gợi ý</button><button id="reset">Chơi lại</button></div>
-<div class="actions"><button id="next" hidden>Màn kế</button><button id="share" hidden>Chép link thử thách</button></div><textarea id="copy" aria-label="Kết quả để sao chép" hidden readonly></textarea></section>
-<footer>4 màn miễn phí · Không đếm giờ · Không cần tài khoản</footer>
-</main></body></html>
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1026">
+<meta name="description" content="Xoay đèn rọi kịp từng bước cho bé Út đi học về khuya, với số pin có hạn, nhưng không rọi vào cửa sổ nhà đang ngủ.">
+<meta name="dotgame:tag" content="Chiếu đèn">
+<title>Hẻm Lên Đèn</title>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="game.js?v=2" defer></script>
+<script src="ui.js?v=2" defer></script>
+</head>
+<body>
+<header class="hud">
+  <a href="../../" class="back">← Dotgame</a>
+  <div class="stat"><small>Lượt</small><b id="lives" class="lives" role="img" aria-label="Còn 3 lượt"></b></div>
+  <div class="stat"><small>Pin</small><b id="battery" class="battery" role="img" aria-label="Pin 100%"><span class="cell"><i id="battery-fill"></i></span><span id="battery-text">100</span></b></div>
+  <div class="stat"><small>Điểm</small><b id="score">0</b></div>
+  <div class="stat best-stat"><small>Kỷ lục</small><b id="best">0</b></div>
+  <button id="mute" type="button" aria-pressed="false">Tắt âm</button>
+</header>
+<p id="level" class="level"></p>
+<main class="wrap">
+  <canvas id="stage" aria-label="Con hẻm nhìn từ trên xuống: lối đi, đèn gắn tường, cửa sổ nhà đang ngủ và bé Út đang đi về"></canvas>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <section id="title" class="overlay">
+    <div class="card">
+      <small class="eyebrow">KHUYA RỒI · BÉ ÚT ĐI HỌC THÊM VỀ</small>
+      <h1>Hẻm<br>Lên Đèn</h1>
+      <ul>
+        <li>Chạm một đèn để xoay hướng rọi, <b>vuốt</b> từ đèn để chọn thẳng hướng. Mỗi đèn rọi 3 ô, tường chắn tia.</li>
+        <li>Bé chỉ bước khi <b>ô kế tiếp sáng</b>. Để tối lâu bé run rồi <b class="bad">vấp</b>: mất một lượt.</li>
+        <li>Cửa sổ có <b>zZ</b> là nhà đang ngủ. Rọi vào lâu là hàng xóm <b class="bad">thức</b>: mất một lượt.</li>
+        <li>Đèn bật là hao <b>pin</b>. Bé đi qua rồi thì tắt bớt. Về tới nhà được nạp thêm, hết pin là hết đêm.</li>
+        <li><b>★★★</b> khi không vấp, không đánh thức ai. Ba sao liền nhau thì nhân điểm, đủ ba hẻm được thêm một lượt.</li>
+      </ul>
+      <button id="start" type="button" class="primary">Lên đèn!</button>
+      <p class="keys">Máy tính: phím 1–9 xoay đèn theo số, mũi tên chọn hướng cho đèn vừa bấm, phím 0 tắt đèn đó.</p>
+    </div>
+  </section>
+
+  <section id="over" class="overlay" hidden>
+    <div class="card lose">
+      <small class="eyebrow" id="over-reason">HẾT ĐÊM</small>
+      <p class="big" id="over-score">0</p>
+      <p id="over-stats"></p>
+      <p id="over-best"></p>
+      <button id="again" type="button" class="primary">Đi đêm nữa</button>
+    </div>
+  </section>
+</main>
+</body>
+</html>
