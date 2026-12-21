@@ -1,0 +1,42 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:linear-gradient(180deg,#0d1530,#1b1838 60%,#2a1626);color:#fff8e6;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.hud{width:min(100%,560px);display:flex;align-items:center;gap:10px;padding:8px 12px 2px}
+.back{color:#ffd23f;text-decoration:none;font-weight:700;font-size:14px;margin-right:auto}
+.stat{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}
+.stat small{font-size:10px;letter-spacing:.08em;color:#c9bfd9;text-transform:uppercase}
+.stat b{font-size:18px;font-variant-numeric:tabular-nums;min-width:3.4em;text-align:right}
+#mute{background:rgba(255,255,255,.08);color:#fff8e6;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 10px;font:600 12px system-ui,sans-serif;cursor:pointer;margin:0}
+.level{margin:0;font-size:13px;color:#ffd23f;font-weight:700;min-height:18px}
+.wrap{position:relative;flex:1;width:min(100%,560px);min-height:0}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
+#toast{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%) scale(.9);background:rgba(13,21,48,.9);border:1px solid #ffd23f;color:#fff8e6;padding:10px 16px;border-radius:14px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center;max-width:86%}
+#toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#toast.danger{border-color:#ff6b5b;color:#ffd1ca}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,10,24,.5)}
+.overlay[hidden]{display:none}
+.card{background:linear-gradient(160deg,rgba(28,36,72,.95),rgba(30,16,40,.97));border:1px solid rgba(255,210,63,.5);border-radius:22px;padding:22px 20px;max-width:390px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 40px rgba(255,210,63,.12);animation:pop .35s cubic-bezier(.2,1.4,.4,1);max-height:100%;overflow:auto}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+.eyebrow{display:block;color:#ffd23f;font-weight:800;letter-spacing:.12em;font-size:11px}
+h1{font-size:clamp(2.2rem,11vw,3.1rem);line-height:.95;margin:.3em 0 .4em;background:linear-gradient(180deg,#fff6d6,#ffd23f 55%,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.03em}
+.card ul{text-align:left;padding-left:1.1em;margin:0 0 1em;color:#e6e0f2;font-size:14px;line-height:1.45}
+.card li{margin:.35em 0}
+.card b{color:#ffd23f}
+.card b.ok{color:#7ed957}
+.card b.bad{color:#ff6b5b}
+button{font:700 16px system-ui,sans-serif;border-radius:14px;padding:12px 18px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff8e6;cursor:pointer;margin:6px 4px 0}
+button.primary{background:linear-gradient(180deg,#ffd23f,#ff9f1c);color:#3a1208;border:none;box-shadow:0 6px 18px rgba(255,159,28,.4);min-width:60%}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button:active{transform:scale(.97)}
+.keys{font-size:11px;color:#a99cbc;margin:.8em 0 0}
+.big{font-size:2.8rem;font-weight:800;margin:.1em 0;color:#ffd23f;font-variant-numeric:tabular-nums}
+.record{color:#d6f179;font-weight:800}
+.lose p{margin:.4em 0;color:#e6e0f2}
+.lives{display:flex;gap:4px;height:20px;align-items:center;min-width:0!important}
+.lives i{width:15px;height:9px;border-radius:0 0 8px 8px;background:#3a3550;position:relative;margin-top:4px}
+.lives i.on{background:#f3ecd9;box-shadow:0 0 6px rgba(255,210,63,.6)}
+.lives i.on::after{content:"";position:absolute;left:4px;top:-3px;width:7px;height:5px;border-radius:50%;background:#e8553f}
+@media (prefers-reduced-motion:reduce){.card{animation:none}#toast{transition:none}}
+@media (max-width:360px){.hud{gap:6px;padding:6px 8px 2px}.stat b{min-width:2.2em;font-size:16px}.back{font-size:12px}#mute{padding:5px 8px;font-size:11px}.card{padding:16px 14px}.card ul{font-size:13px}}
+@media (pointer:coarse){.keys{display:none}}
+@media (max-height:620px){h1{font-size:2rem;margin:.2em 0 .3em}.card ul{font-size:12.5px;line-height:1.35}.card li{margin:.25em 0}}

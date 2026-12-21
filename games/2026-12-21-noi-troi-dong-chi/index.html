@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1530">
+<meta name="description" content="Đêm Đông chí ở quán vỉa hè phố cổ: chạm vớt bánh trôi đúng lúc vừa chín tới, múc đủ bát cho khách trước khi bánh nứt.">
+<meta name="dotgame:tag" content="Canh lửa vớt bánh">
+<title>Nồi Trôi Đông Chí</title>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="game.js?v=2" defer></script>
+<script src="ui.js?v=2" defer></script>
+</head>
+<body>
+<header class="hud">
+  <a href="../../" class="back">← Dotgame</a>
+  <div class="stat"><small>Lượt</small><b id="lives" class="lives" role="img" aria-label="Còn 3 lượt"></b></div>
+  <div class="stat"><small>Điểm</small><b id="score">0</b></div>
+  <div class="stat"><small>Kỷ lục</small><b id="best">0</b></div>
+  <button id="mute" type="button" aria-pressed="false">Tắt âm</button>
+</header>
+<p id="level" class="level"></p>
+<main class="wrap">
+  <canvas id="stage" aria-label="Nồi nước sôi có bánh trôi, khách đang chờ và bát chè"></canvas>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <section id="title" class="overlay">
+    <div class="card">
+      <small class="eyebrow">ĐÊM DÀI NHẤT NĂM · QUÁN VỈA HÈ PHỐ CỔ</small>
+      <h1>Nồi Trôi<br>Đông Chí</h1>
+      <ul>
+        <li>Bánh nổi lên, vòng quanh viên đầy dần. Chạm viên có <b class="ok">✓</b> để vớt (chín). Đợi tới <b>★</b> là <b>chín tới</b>: điểm gấp ba và cộng chuỗi.</li>
+        <li>Thấy <b class="bad">!</b> là bánh sắp nứt, vớt ngay. Vớt lúc còn sống hoặc để nứt là mất một lượt, hết 3 lượt là dọn hàng.</li>
+        <li>Đúng món khách gọi thì điểm ×2. Bát 5 viên toàn chín tới được thêm một lượt.</li>
+        <li>Chạm chỗ nước trống để <b>khuấy</b>: cả nồi chín nhanh hơn.</li>
+      </ul>
+      <button id="start" type="button" class="primary">Nổi lửa!</button>
+      <p class="keys">Máy tính: phím 1–6 vớt theo chiều kim đồng hồ từ trên cùng bên trái, phím cách để khuấy.</p>
+    </div>
+  </section>
+
+  <section id="over" class="overlay" hidden>
+    <div class="card lose">
+      <small class="eyebrow">DỌN HÀNG RỒI</small>
+      <p class="big" id="over-score">0</p>
+      <p id="over-stats"></p>
+      <p id="over-best"></p>
+      <button id="again" type="button" class="primary">Nấu nồi mới</button>
+    </div>
+  </section>
+</main>
+</body>
+</html>
