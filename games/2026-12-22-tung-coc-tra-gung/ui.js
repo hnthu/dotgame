@@ -674,7 +674,9 @@
     s = G.newGame();
     looks.clear(); landed.clear(); squash.clear();
     parts.length = 0; floats.length = 0; fallen.length = 0; leaving.length = 0;
-    warnedLast = false; handEmpty = 0;
+    warnedLast = false; handEmpty = 0; paused = false;
+    clearTimeout(toastTimer);
+    $("toast").className = ""; $("toast").textContent = "";
     running = true;
     $("title").hidden = true;
     $("over").hidden = true;

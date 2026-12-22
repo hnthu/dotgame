@@ -75,7 +75,7 @@ Cắt bỏ để kịp trong ngày: xe đẩy chạy qua lại, cốc nặng, c�
 
 ### 4. Chơi thử và sửa sau khi làm
 
-Người chơi thử đọc mã, chạy test và xem ảnh chụp từng khung hình ở cỡ 320×560, 390×700 và 800×360 (dựng bằng canvas thật trong Node, vì phiên làm việc không có trình duyệt). Nhóm đã sửa:
+Người chơi thử đọc mã, chạy test và xem ảnh chụp từng khung hình ở cỡ 320×560, 390×700 và 800×360 (dựng bằng canvas thật trong Node, vì phiên làm việc không có trình duyệt cục bộ). Sau khi đẩy lên, nhóm chơi thử thêm bản trên GitHub Pages bằng Chromium đám mây ở cỡ 500×900: giữ phím cách và giữ chạm đều tung được cốc, cú Chuẩn tính điểm đúng, màn tổng kết và kỷ lục hiện đúng, trang chủ tự hiện game ở đầu danh sách. Nhóm đã sửa:
 - Màn ngang chỉ còn sân chơi rộng khoảng 200 px. Giờ màn ngang cắt bớt phần mái hiên phía trên để sân chơi to hơn.
 - Đang giữ phím cách mà chuyển cửa sổ thì lực bị kẹt, lần chạm sau tung hết lực và mất lượt oan. Giờ mất focus là huỷ lực.
 - Cuối ván có lúc thua chắc dù tung không trượt, vì khách lạnh nhanh hơn tốc độ tay. Giờ độ lạnh có sàn 5 giây, độ khó về sau đến từ gió và ghế chồng (ghế càng cao khoảng đứng càng hẹp).
@@ -85,6 +85,7 @@ Người chơi thử đọc mã, chạy test và xem ảnh chụp từng khung h
 - Quỹ đạo mờ chỉ có 3 cú đầu. Giờ là 5 cú, và sau mỗi lần đổ cú tiếp theo hiện lại vòng điểm rơi.
 - Lời báo gió đổi che mất ô gió. Giờ lời báo nằm cao hơn và ô gió luôn đậm.
 - Chữ "Đứng!" dễ đọc thành "Dừng!", đổi thành "Ngon!". Biểu tượng ♨ và ❄ gần như mất khi thanh ấm cạn, giờ có màu riêng. Bảng thực đơn mờ đi để không đè lên thanh ấm.
+- Chơi lại sau khi thua thì lời nhắc cũ "Chỉ còn một lượt!" vẫn còn trong ô thông báo cho trình đọc màn hình. Giờ chơi lại là xoá.
 - Dòng trạng thái dễ xuống hai dòng trên màn 320 px làm hình bị méo. Giờ dòng này không xuống dòng và canvas tự đo lại cỡ. Nút tắt âm được nhớ cho lần sau.
 
 Sau khi sửa, người chơi máy bấm bừa thua trong khoảng 6 giây, người chơi máy tay run (lệch khoảng 80 mili giây) trụ khoảng 20 giây, tay trung bình (lệch khoảng 45 mili giây) trụ khoảng 1 phút, tay chắc (lệch khoảng 25 mili giây) trụ khoảng 2 phút. Người thật có thể nhanh hoặc chậm hơn máy.
