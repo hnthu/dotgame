@@ -883,7 +883,7 @@
     slow = 1; teach = 1;
     joy.on = false; keys.clear();
     clearTimeout(toastTimer);
-    $("toast").className = "";
+    $("toast").className = ""; $("toast").textContent = "";
     showPauseBtn();
     const st = s.stats;
     const rec = s.score > best;
@@ -1030,6 +1030,7 @@
   if ($("start").focus) $("start").focus();
   $("best").textContent = String(best);
   s = G.newGame(7, fw, fh); s.demo = true;
+  $("lives").innerHTML = '<i class="on"></i>'.repeat(G.MAX_KHAN); // màn mở đầu cũng thấy đủ khăn
   // Cho kiểm thử giao diện đọc trạng thái ván (chỉ đọc).
   window.RongRanUI = { state: () => s, paused: () => paused, reduced: () => reduce };
   requestAnimationFrame(frame);

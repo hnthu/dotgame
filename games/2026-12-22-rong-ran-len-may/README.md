@@ -113,7 +113,7 @@ Sau đó một người chơi thử riêng đọc mã, cho người chơi máy b
 
 Người chơi máy sau khi sửa (48 ván mỗi mức, sân 360×580): lái bừa trụ khoảng 48 giây và chặn trúng khoảng 30% số cú vồ, không biết chặn trụ khoảng 53 giây, người trung bình (phản ứng chậm 0,45 giây, tay run) làm theo lời dặn trụ khoảng 2 phút và chặn khoảng 76%, lên mây lần đầu vào khoảng giây 40, người giỏi (phản ứng 0,25 giây) trụ khoảng 2 phút 25 giây và chặn khoảng 85%, nhưng ván nào cũng thua trước 10 phút. Màn ngang cho người trung bình khoảng 2 phút. Người thật có thể nhanh hoặc chậm hơn máy.
 
-Chơi thử sau khi đẩy lên GitHub Pages: (chờ điền).
+Chơi thử sau khi đẩy lên GitHub Pages bằng Chromium đám mây ở cỡ 500×900 và 1100×600: lái bằng phím mũi tên được, ăn bát gộp số và tăng nhân điểm đúng, thầy thuốc khom người có vạch đứt, vòng ngắm và dấu "!", mất đủ 3 khăn thì hiện thẻ thua có số cú chặn, mẹo và kỷ lục mới. Thẻ mở đầu vừa khung ở cả hai cỡ, trang chủ hiện cả hai game ngày 22/12. Đã sửa thêm ba chỗ: biểu tượng ⏸ hiện thành ô vuông trên máy thiếu phông nên giờ vẽ bằng CSS, màn mở đầu chưa hiện 3 chiếc khăn, và lời báo "Còn 1 khăn" vẫn nằm trong ô thông báo cho trình đọc màn hình sau khi thua. Chưa thử trên điện thoại thật, Safari iOS và nghe âm thanh bằng tai.
 
 ### 5. Khác các game Dotgame trước
 
