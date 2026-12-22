@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#151a2e">
+<meta name="description" content="Hà Nội rét 10 độ, quán vỉa hè đông khách đang run: giữ tay lấy lực, thả ra tung cốc trà gừng lộn vòng đáp thẳng đứng lên ghế nhựa đỏ, sưởi ấm khách trước khi khách bỏ về.">
+<meta name="dotgame:tag" content="Tung cốc lộn vòng">
+<title>Tung Cốc Trà Gừng</title>
+<link rel="stylesheet" href="style.css?v=1">
+<script src="game.js?v=1" defer></script>
+<script src="ui.js?v=1" defer></script>
+</head>
+<body>
+<header class="hud">
+  <a href="../../" class="back">← Dotgame</a>
+  <div class="stat"><small>Lượt</small><b id="lives" class="lives" role="img" aria-label="Còn 3 lượt"></b></div>
+  <div class="stat"><small>Điểm</small><b id="score">0</b></div>
+  <div class="stat"><small>Kỷ lục</small><b id="best">0</b></div>
+  <button id="mute" type="button" aria-pressed="false">Tắt âm</button>
+</header>
+<p id="level" class="level"></p>
+<main class="wrap">
+  <canvas id="stage" aria-label="Quán trà vỉa hè ngày rét: khách ngồi ghế nhựa đỏ, bạn tung cốc trà gừng từ góc dưới bên trái"></canvas>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <section id="title" class="overlay">
+    <div class="card">
+      <small class="eyebrow">HÀ NỘI 10°C · QUÁN TRÀ VỈA HÈ</small>
+      <h1>Tung Cốc<br>Trà Gừng</h1>
+      <ul>
+        <li><b>Giữ tay</b> ở bất kỳ đâu để lấy lực, <b>thả ra</b> để tung. Lực càng lâu cốc bay càng xa.</li>
+        <li>Cốc rơi gần ghế của khách nào là cốc của khách đó. Đáp gần tâm ghế thì cốc lộn vòng rồi <b>đứng thẳng</b>, sát tâm là <b class="ok">Chuẩn!</b>: điểm gấp đôi và cộng chuỗi.</li>
+        <li>Khách lạnh dần, thanh ấm trên đầu ngắn lại. Cốc <b class="bad">đổ</b>, hoặc khách cóng quá bỏ về, là mất một lượt. Hết 3 lượt là dọn quán.</li>
+        <li>Từ giây 45 có <b>gió bấc</b> đẩy cốc, xem mũi tên phía trên.</li>
+      </ul>
+      <button id="start" type="button" class="primary">Rót trà!</button>
+      <p class="keys">Máy tính: giữ phím cách để lấy lực, nhả ra để tung. Phím M tắt âm.</p>
+    </div>
+  </section>
+
+  <section id="over" class="overlay" hidden>
+    <div class="card lose">
+      <small class="eyebrow">DỌN QUÁN RỒI</small>
+      <p class="big" id="over-score">0</p>
+      <p id="over-stats"></p>
+      <p id="over-why"></p>
+      <p id="over-best"></p>
+      <button id="again" type="button" class="primary">Đun ấm mới</button>
+    </div>
+  </section>
+</main>
+</body>
+</html>
