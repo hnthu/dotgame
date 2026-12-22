@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1430">
+<meta name="description" content="Đêm Đông chí rét đậm, sân đình sáng trăng: lái đoàn rồng rắn trẻ con ăn bát mang số, gộp đôi dây chuyền kiểu 2048 để nhân điểm và cho bé đầu lên mây, rồi dang tay chặn thầy thuốc đi xin khúc đuôi.">
+<meta name="dotgame:tag" content="Rồng rắn gộp số">
+<title>Rồng Rắn Lên Mây</title>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="game.js?v=2" defer></script>
+<script src="ui.js?v=2" defer></script>
+</head>
+<body>
+<header class="hud">
+  <a href="../../" class="back">← Dotgame</a>
+  <div class="stat"><small>Khăn</small><b id="lives" class="lives" role="img" aria-label="Còn 3 khăn"></b></div>
+  <div class="stat"><small>Điểm</small><b id="score">0</b></div>
+  <div class="stat best"><small>Kỷ lục</small><b id="best">0</b></div>
+  <button id="mute" type="button" aria-pressed="false">Tắt âm</button>
+  <button id="pause" type="button" class="icon" aria-label="Tạm dừng" aria-pressed="false">⏸</button>
+</header>
+<div class="level"><span id="level">Sân đình đêm trăng</span><b id="tail" class="chip" hidden>ĐUÔI 2</b><b id="mult" class="chip mult" hidden>NHÂN ×1</b></div>
+<main class="wrap">
+  <canvas id="stage" aria-label="Sân đình ban đêm: đoàn trẻ con rồng rắn nắm áo nhau, bát món nóng mang số và ông thầy thuốc đi rình"></canvas>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <section id="title" class="overlay">
+    <div class="card">
+      <small class="eyebrow">ĐÊM ĐÔNG CHÍ · SÂN ĐÌNH · ĐỒNG DAO</small>
+      <h1>Rồng Rắn<br>Lên Mây</h1>
+      <p class="sub">Thầy thuốc đi xin khúc đuôi!</p>
+      <ul>
+        <li><b>Kéo ở đâu cũng được</b> để lái đầu rồng, đoàn tự chạy theo.</li>
+        <li>Ăn <b>bát sáng</b> (cùng số với một bé): <b class="ok">gộp đôi</b> dây chuyền lên đầu, <b>nhân điểm</b> tăng một bậc (tối đa ×8).</li>
+        <li>Bát nhỏ hơn ĐUÔI: bé mới <b>nối đuôi</b>. <b class="bad">Bát mờ</b> (to hơn ĐUÔI, lạc số): bé <b class="bad">chen hàng</b>, nhân về ×1.</li>
+        <li>Thấy <b>vạch đứt</b> và dấu <b class="bad">!</b>: đưa đầu rồng chắn ngang vạch, trước bé cuối, để <b class="ok">Dang tay!</b></li>
+        <li>Bị xin đủ 3 khúc là thua. Bé đầu đạt <b>128</b> thì <b class="ok">Lên mây!</b></li>
+      </ul>
+      <div class="go"><button id="start" type="button" class="primary">Rồng rắn lên mây!</button></div>
+      <button id="motion" type="button" class="small" aria-pressed="false">Giảm chuyển động: tắt</button>
+      <p class="keys">Máy tính: phím mũi tên hoặc WASD để lái, P tạm dừng, M tắt âm.</p>
+    </div>
+  </section>
+
+  <section id="over" class="overlay" hidden>
+    <div class="card lose">
+      <small class="eyebrow">THẦY THUỐC XIN ĐỦ BA KHÚC</small>
+      <p class="big" id="over-score">0</p>
+      <p id="over-stats"></p>
+      <p id="over-why" class="tip"></p>
+      <p id="over-verse" class="verse"></p>
+      <p id="over-best"></p>
+      <button id="again" type="button" class="primary">Chơi lại</button>
+    </div>
+  </section>
+</main>
+</body>
+</html>
