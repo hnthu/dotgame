@@ -83,7 +83,7 @@ Khi đo bằng mã thật, nhóm làm game chỉnh thêm mấy hằng số so v�
 
 ### 4. Chơi thử
 
-Chơi thử lần này làm trên máy, chưa phải trên điện thoại thật: dựng từng khung hình bằng canvas thật trong Node ở 360×640 dọc và 900×420 ngang (màn chờ, chạm nhẹ, 10 giây đầu, Bay Đẹp, sang phố mới, dây sờn, thua), và chạy một người chơi máy "người mới" 200 ván mỗi kiểu (nhắm đèn vàng với độ lệch tay, hoặc chờ chấm xanh rồi phản xạ, giơ ô lại sau 0,12 tới 0,45 giây). Thử trên GitHub Pages và điện thoại thật sẽ làm sau khi đẩy lên.
+Chơi thử lần này làm trên máy, chưa phải trên điện thoại thật: dựng từng khung hình bằng canvas thật trong Node ở 360×640 dọc và 900×420 ngang (màn chờ, chạm nhẹ, 10 giây đầu, Bay Đẹp, sang phố mới, dây sờn, thua), và chạy một người chơi máy "người mới" 200 ván mỗi kiểu (nhắm đèn vàng với độ lệch tay, hoặc chờ chấm xanh rồi phản xạ, giơ ô lại sau 0,12 tới 0,45 giây). Sau khi đẩy lên, có chơi thử trên GitHub Pages bằng Chromium trên máy chủ (khung 500×900, phím cách): màn mở đầu, tay đỡ ở dây đầu, chữ "Chạm giữ ngay!", thua vì đâm cột đều chạy. Lần đó thấy hai lỗi và đã sửa: giữ phím cách qua lúc thua thì nhả phím tự bấm "Chơi lại", người chơi không kịp thấy thẻ điểm; và chữ đậm trong ba bước ở màn mở đầu bị tách cách quãng. Chưa thử trên điện thoại thật.
 
 Trước đó, lúc làm, nhóm làm game đã xem ảnh chụp ở 360×590 và 900×380 và sửa hai lỗi: chữ "BAY ĐẸP!" trôi khỏi màn hình ngang khi camera chạy theo bé, và chấm quỹ đạo gợi ý vẽ lệch xuống thân bé thay vì theo cán ô.
 

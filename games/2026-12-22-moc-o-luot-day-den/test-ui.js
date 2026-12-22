@@ -258,6 +258,24 @@ assert.notEqual(UI.state().mode, "over");
   assert.equal(els.over.hidden, true, "chơi lại");
   assert.equal(UI.state().mode, "ready");
   assert.equal(UI.state().tutorialM, G.TUTORIAL_M, "từ ván thứ hai gợi ý quỹ đạo 60 m");
+
+  // Giữ phím cách từ trước khi thua: thẻ thua hiện, nhả phím không tự bấm Chơi lại.
+  key("keydown", " ");
+  let g2 = 0;
+  while (UI.state().mode !== "over" && g2++ < 3000) { key("keydown", " ", true); run(0.02); }
+  assert.equal(UI.state().mode, "over", "giữ phím mãi thì thua");
+  run(1.6);
+  assert.equal(els.over.hidden, false, "thẻ thua hiện dù phím còn giữ");
+  assert.equal(els.again.disabled, false);
+  key("keydown", " ", true);
+  assert.equal(els.over.hidden, false, "phím lặp không bấm Chơi lại");
+  key("keyup", " ");
+  els.again.fire("click");
+  assert.equal(els.over.hidden, false, "nhả phím giữ từ trước không bấm Chơi lại");
+  run(0.05);
+  key("keydown", " ");
+  assert.equal(els.over.hidden, true, "bấm phím cách mới thì chơi lại");
+  key("keyup", " ");
 }
 
 // 7. Tắt âm bằng nút và phím M; giảm chuyển động.

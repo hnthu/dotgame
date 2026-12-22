@@ -901,6 +901,7 @@
     $("over-why").textContent = "Mẹo: " + G.tipFor(s);
     $("over-best").innerHTML = rec && s.score > 0 ? '<span class="record">Kỷ lục mới!</span>' : "Kỷ lục: " + best;
     $("over").hidden = false;
+    overAt = performance.now();
     const again = $("again");
     again.disabled = true;
     setTimeout(() => { again.disabled = false; if (again.focus) again.focus(); }, 700);
@@ -929,20 +930,27 @@
   canvas.addEventListener("lostpointercapture", () => { if (pointerId != null) { pointerId = null; letGo(); } });
   canvas.addEventListener("contextmenu", (e) => e.preventDefault());
   const HOLD_KEYS = new Set([" ", "Spacebar", "ArrowUp", "w", "W"]);
+  // Phím giữ từ trước khi thẻ thua hiện thì lúc nhả không được bấm "Chơi lại",
+  // để người chơi kịp xem điểm (nút Chơi lại có thể đang được focus).
+  let overAt = -1, keyDownAt = 0, swallow = false;
   document.addEventListener("keydown", (e) => {
     const k2 = e.key;
+    if ((HOLD_KEYS.has(k2) || k2 === "Enter") && !e.repeat) keyDownAt = performance.now();
     if ((k2 === " " || k2 === "Spacebar" || k2 === "Enter") && e.target && e.target.tagName === "BUTTON") return; // để nút tự xử lý
     if (k2 === "m" || k2 === "M") { toggleMute(); return; }
     if ((k2 === "p" || k2 === "P") && s && !demo && s.mode !== "over") { if (paused) resume(); else if (running) pause(); return; }
     if (HOLD_KEYS.has(k2) || k2 === "Enter") {
       if (!$("title").hidden) { if (k2 !== "ArrowUp") { e.preventDefault(); start(); } return; }
-      if (!$("over").hidden) { e.preventDefault(); if (!$("again").disabled) start(); return; }
+      if (!$("over").hidden) { e.preventDefault(); if (!e.repeat && !$("again").disabled && keyDownAt > overAt) start(); return; }
       if (!HOLD_KEYS.has(k2)) return;
       if (e.preventDefault) e.preventDefault();
       if (!e.repeat) press();
     }
   });
-  document.addEventListener("keyup", (e) => { if (HOLD_KEYS.has(e.key)) letGo(); });
+  document.addEventListener("keyup", (e) => {
+    if (HOLD_KEYS.has(e.key)) letGo();
+    if ((HOLD_KEYS.has(e.key) || e.key === "Enter") && overAt >= 0 && keyDownAt <= overAt) { swallow = true; setTimeout(() => { swallow = false; }, 0); }
+  });
   function toggleMute() {
     muted = !muted;
     try { localStorage.setItem(MUTE_KEY, muted ? "1" : "0"); } catch (e) { /* bỏ qua */ }
@@ -966,7 +974,7 @@
   });
   $("mute").addEventListener("click", (ev) => { toggleMute(); unfocus(ev); });
   $("start").addEventListener("click", start);
-  $("again").addEventListener("click", () => { if (!$("again").disabled) start(); });
+  $("again").addEventListener("click", () => { if (!$("again").disabled && !swallow) start(); });
   $("pause").addEventListener("click", (ev) => { if (paused) resume(); else pause(); unfocus(ev); });
 
   function pause() {
