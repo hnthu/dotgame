@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff1cf">
+<meta name="description" content="Trưa nắng chang chang, niêu đất lăn xuống sân gạch: chạm một cái cho chú dê sừng xoắn lao đi, húc niêu này văng trúng niêu kia, vỡ cả dây trước khi niêu lăn tới rào tre.">
+<meta name="dotgame:tag" content="Húc vỡ dây chuyền">
+<title>Dê Húc Niêu</title>
+<link rel="stylesheet" href="style.css?v=1">
+<script src="game.js?v=1" defer></script>
+<script src="ui.js?v=1" defer></script>
+</head>
+<body>
+<header class="hud">
+  <a href="../../" class="back">← Dotgame</a>
+  <div class="stat"><small>Điểm</small><b id="score">0</b></div>
+  <div class="stat"><small>Kỷ lục</small><b id="best">0</b></div>
+  <div class="tools">
+    <svg id="horn" class="horn" viewBox="0 0 54 30" role="img" aria-label="Sừng đầy là Dê Hăng">
+      <defs><clipPath id="hornclip"><path d="M3 25C5 11 17 3 31 4c11 1 19 7 19 13 0 5-4 8-8 8-4 0-6-3-6-6 0-2 2-3 4-3-1-3-5-4-10-3-8 1-13 6-15 12z"/></clipPath></defs>
+      <g clip-path="url(#hornclip)"><rect width="54" height="30" fill="#f3dcae"/><rect id="hornfill" width="0" height="30" fill="#f2a51a"/><path d="M12 6l7 9M21 2l3 11M32 2l-1 11M42 4l-6 10M50 11l-10 5" stroke="#8a4a12" stroke-width="1.6" opacity=".55"/></g>
+      <path d="M3 25C5 11 17 3 31 4c11 1 19 7 19 13 0 5-4 8-8 8-4 0-6-3-6-6 0-2 2-3 4-3-1-3-5-4-10-3-8 1-13 6-15 12z" fill="none" stroke="#3b1a10" stroke-width="2.4" stroke-linejoin="round"/>
+    </svg>
+    <button id="mute" type="button" class="icon" aria-label="Tắt âm" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18.4V5.6L7.6 9.5z" fill="currentColor"/><path class="on" d="M15 9c1.4 1.7 1.4 4.3 0 6M17.6 6.5c3 3.2 3 7.8 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <button id="pause" type="button" class="icon" aria-label="Tạm dừng" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M7 5.5h3.6v13H7zM13.4 5.5H17v13h-3.6z" fill="currentColor"/><path class="off" d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+<main class="wrap">
+  <canvas id="stage" aria-label="Sân gạch giữa trưa: chú dê sừng xoắn đứng trước rào tre, từng cụm niêu đất lăn xuống"></canvas>
+  <div id="toast" role="status" aria-live="polite"></div>
+</main>
+
+<section id="title" class="overlay">
+  <div class="card">
+    <div class="head">
+      <small class="eyebrow">Sân gạch, mười hai giờ trưa</small>
+      <h1>DÊ HÚC NIÊU</h1>
+    </div>
+    <ol class="steps">
+      <li>Chạm vào niêu nào, dê húc niêu đó.</li>
+      <li>Niêu văng trúng niêu khác, vỡ cả dây.</li>
+      <li>Đừng để niêu lăn tới rào.</li>
+    </ol>
+    <div class="go">
+      <button id="start" type="button" class="primary">Húc thôi!</button>
+      <button id="motion" type="button" class="small" aria-pressed="false">Giảm chuyển động: tắt</button>
+      <p class="keys">Bàn phím: ← → xoay hướng, phím cách để húc, P tạm dừng, M tắt âm.</p>
+    </div>
+  </div>
+</section>
+
+<section id="over" class="overlay" hidden>
+  <div class="card lose">
+    <div class="head">
+      <small class="eyebrow">Khê rồi!</small>
+      <p id="over-dare" class="dare"></p>
+    </div>
+    <div class="info">
+      <p id="over-stats" class="stats"></p>
+      <p id="over-rank" class="rank"></p>
+      <p id="over-near" class="near"></p>
+      <p id="over-best" class="best"></p>
+    </div>
+    <div class="go">
+      <button id="again" type="button" class="primary">Chan đê!</button>
+    </div>
+  </div>
+</section>
+</body>
+</html>
