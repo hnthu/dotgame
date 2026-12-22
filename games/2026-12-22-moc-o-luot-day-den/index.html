@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1230">
+<meta name="description" content="Đêm Noel rét đậm ở phố cổ Hà Nội: một ngón tay giữ để bé móc cán ô vào dây đèn nháy, lướt theo độ võng lấy đà, nhấc tay đúng đoạn đèn vàng để Bay Đẹp sang dây kế tiếp, thắp sáng cả con phố.">
+<meta name="dotgame:tag" content="Đu dây một chạm">
+<title>Móc Ô Lướt Dây Đèn</title>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="game.js?v=2" defer></script>
+<script src="ui.js?v=2" defer></script>
+</head>
+<body>
+<header class="hud">
+  <a href="../../" class="back">← Dotgame</a>
+  <div class="stat"><small>Điểm</small><b id="score">0</b></div>
+  <div class="stat"><small>Kỷ lục</small><b id="best">0</b></div>
+  <button id="mute" type="button" aria-pressed="false">Tắt âm</button>
+  <button id="pause" type="button" class="icon" aria-label="Tạm dừng" aria-pressed="false">⏸</button>
+</header>
+<p id="level" class="level">Phố cổ đêm Noel</p>
+<main class="wrap">
+  <canvas id="stage" aria-label="Phố cổ Hà Nội đêm Noel: dây đèn nháy võng giữa các cột, bé mặc áo phao đỏ móc cán ô vào dây"></canvas>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <section id="title" class="overlay">
+    <div class="card">
+      <small class="eyebrow">NOEL RÉT ĐẬM · PHỐ CỔ HÀ NỘI</small>
+      <h1>Móc Ô<br>Lướt Dây Đèn</h1>
+      <ol class="steps">
+        <li><b>Giữ</b> ngón tay: bé móc ô vào dây, lướt lấy đà.</li>
+        <li><b>Nhấc tay</b> ở <b class="gold">đèn vàng</b>: bé bay đi.</li>
+        <li><b>Giữ lại</b> khi đang bay: ô móc dây kế tiếp.</li>
+      </ol>
+      <p class="sub">Nhấc đúng đèn vàng rồi móc được dây là <b class="ok">Bay Đẹp</b>, chuỗi nhân tới x5. Giữ tới tận cột là <b class="bad">đâm cột</b>, rơi xuống phố là thua.</p>
+      <button id="start" type="button" class="primary">Móc ô, đi!</button>
+      <button id="motion" type="button" class="small" aria-pressed="false">Giảm chuyển động: tắt</button>
+      <p class="keys">Máy tính: giữ phím cách hoặc ↑, P tạm dừng, M tắt âm.</p>
+    </div>
+  </section>
+
+  <section id="over" class="overlay" hidden>
+    <div class="card lose">
+      <small class="eyebrow" id="over-reason">RƠI XUỐNG PHỐ</small>
+      <p class="big" id="over-score">0</p>
+      <p id="over-stats"></p>
+      <p id="over-why" class="tip"></p>
+      <p id="over-best"></p>
+      <button id="again" type="button" class="primary">Móc ô lần nữa</button>
+    </div>
+  </section>
+</main>
+</body>
+</html>
