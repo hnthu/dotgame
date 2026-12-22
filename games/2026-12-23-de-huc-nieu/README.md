@@ -119,6 +119,8 @@ Người chơi thử không tham gia làm game, chạy game qua đúng thao tác
 7. Chữ đè lên niêu. Giờ số chuỗi nằm dưới lớp niêu, lời báo nằm sau rào.
 8. 28% số niêu vỡ khuất dưới mái bạt. Giờ còn khoảng 4%.
 
+Sau khi đẩy lên, có chơi thử trên GitHub Pages bằng Chromium trên máy chủ (khung 500×900 và 1100×600): chạm niêu, kéo tay, phím xoay và phím cách, tạm dừng, thua và chơi lại đều chạy. Lần đó thấy một lỗi nhỏ và đã sửa: dòng "Tạm nghỉ" vẫn còn trong trang cho trình đọc màn hình sau khi chơi tiếp.
+
 Chưa thử trên điện thoại thật, Safari iOS, và chưa nghe âm thanh bằng tai.
 
 ### 5. Một ý kiếm tiền

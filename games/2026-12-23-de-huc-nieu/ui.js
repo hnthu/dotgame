@@ -873,7 +873,7 @@
     Object.assign(face, { squash: 0, dizzy: 0, proud: 0, glow: 0, flash: 0, grow: 0 });
     for (const s of shards) s.on = false; for (const b of bits) b.on = false; rings.length = 0;
     clearTimeout(overTimer);
-    $("title").hidden = true; $("over").hidden = true; $("toast").className = "";
+    $("title").hidden = true; $("over").hidden = true; $("toast").className = ""; $("toast").textContent = "";
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     showButtons(); hud(true); sfx.start();
   }
@@ -906,7 +906,7 @@
     paused = true; press = null; kb.l = kb.r = false; aim = null;
     $("toast").textContent = "Tạm nghỉ. Chạm để chơi tiếp."; $("toast").className = "show"; showButtons();
   }
-  function resume() { if (!paused) return; paused = false; last = 0; slow = 1; $("toast").className = ""; showButtons(); }
+  function resume() { if (!paused) return; paused = false; last = 0; slow = 1; $("toast").className = ""; $("toast").textContent = ""; showButtons(); }
 
   // ---------- Thao tác: ngón tay ở bất kỳ đâu ngoài các nút ----------
   function toField(e) { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left - ox) / k, y: (e.clientY - r.top - oy) / k }; }
