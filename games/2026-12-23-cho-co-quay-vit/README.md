@@ -115,6 +115,8 @@ Người chơi thử không tham gia làm game, chạy game qua đúng thao tác
 
 Lúc soát lại lần cuối còn thấy tiếng thắt dây không kêu vì nằm lọt trong một dòng ghi chú. Đã sửa và thêm bài test cho mọi tiếng trong game.
 
+Sau khi đẩy lên, có mở trên GitHub Pages bằng Chromium trên máy chủ (khung 500×900 và 1100×600): màn mở đầu, chạy bằng phím, nét kéo thẳng, ngỗng tới, chiều về, màn tổng kết và chơi lại đều chạy. Trình duyệt đó không vẽ được nét cong, nên vòng dây mới chỉ được kiểm tra bằng thao tác con trỏ giả lập và khung hình vẽ trong Node. Lần đó thấy ba lỗi nhỏ và đã sửa: cái chuồng bị xén khi đổi từ khung dọc sang khung ngang, dòng chỉ phím đè lên chó ở màn mở đầu, và dòng số liệu toàn số 0 khi chưa đem con vịt nào về.
+
 Chưa thử trên điện thoại thật, Safari iOS, và chưa nghe âm thanh bằng tai.
 
 ### 5. Một ý kiếm tiền

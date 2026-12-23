@@ -28,7 +28,7 @@ canvas#stage{position:absolute;inset:0;width:100%;height:100%;display:block;touc
 .eyebrow{display:block;font-size:15px;font-weight:600;color:#6d4a86}
 .trophy{display:block;width:220px;height:120px;margin:6px auto 3px;border-radius:14px}
 .cap{font-size:15px;font-weight:700}
-.card .stats{font-size:14px;margin-top:3px}
+.card .stats{font-size:14px;margin-top:3px;text-wrap:balance}
 .card .dare{font-size:20px;line-height:1.2;font-weight:800;color:var(--rope);margin:9px 0 6px;text-wrap:balance}
 .late,.rank,.near,.best{font-size:15px}
 .late{color:#6d4a86;font-weight:600}
