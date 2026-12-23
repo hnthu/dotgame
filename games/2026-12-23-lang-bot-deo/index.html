@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffdf9e">
+<meta name="description" content="Game học Toán, Tiếng Việt, Tiếng Anh cho bé lớp 1 đến lớp 5. Kéo cho dính, vuốt cho đứt, mỗi bài đúng là một bạn tò he bột nặn tỉnh dậy.">
+<meta name="dotgame:tag" content="Bé tiểu học, vừa nặn vừa học">
+<title>Làng Bột Dẻo</title>
+<link rel="stylesheet" href="style.css?v=1">
+<script src="bai.js?v=1" defer></script>
+<script src="game.js?v=1" defer></script>
+<script src="art.js?v=1" defer></script>
+<script src="ui.js?v=1" defer></script>
+</head>
+<body>
+<h1 class="sr">Làng Bột Dẻo</h1>
+<canvas id="stage" role="application" tabindex="0" aria-label="Làng Bột Dẻo. Dùng phím Tab để chọn, Enter để chạm, mũi tên để đo chỗ ngắt."></canvas>
+<div id="bao" class="sr" role="status" aria-live="polite"></div>
+<section id="bame" role="dialog" aria-modal="true" aria-labelledby="bm-ten" hidden>
+  <div class="to">
+    <div class="dau"><h2 id="bm-ten">Góc ba mẹ</h2><button id="dongbame" type="button" class="chinh">Về làng</button></div>
+    <p>Mỗi lượt có sáu bài, dài vài phút. Sau ba lượt làng tối dần và các bạn đi ngủ, để bé có chỗ dừng. Sang ngày mới, hoặc nghỉ ba tiếng, làng lại sáng. Đủ 24 bạn và đồ vật thì cả làng mở hội.</p>
+    <h3>Bé học lớp</h3>
+    <div id="bm-lop" class="hang"></div>
+    <h3>Bé đã luyện</h3>
+    <p class="nho">"Đúng ngay" là đúng ở lần thử đầu. Mức tăng khi bé đúng ngay ba bài liền, và giảm khi bé vướng.</p>
+    <div id="bm-bang"></div>
+    <h3>Âm thanh</h3>
+    <div class="hang"><button id="bm-tieng" type="button"></button><button id="bm-nhac" type="button"></button><button id="bm-doc" type="button"></button></div>
+    <p id="bm-giong" class="nho"></p>
+    <h3>Dữ liệu</h3>
+    <p id="bm-luu" class="nho"></p>
+    <div class="hang"><button id="bm-xoa" type="button" class="xoa">Xoá hết và chơi lại từ đầu</button><a href="../../">Về trang Dotgame</a></div>
+    <div id="bm-hoi" hidden><p>Xoá hết bạn, đồ vật và kết quả đã luyện? Không lấy lại được.</p><div class="hang"><button id="bm-thoi" type="button" class="chinh">Thôi, giữ lại</button><button id="bm-that" type="button" class="xoa">Xoá thật</button></div></div>
+  </div>
+</section>
+<noscript><p>Game cần bật JavaScript.</p></noscript>
+</body>
+</html>
